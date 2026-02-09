@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Autodeafen Mod</title>
+    <!-- Google Fonts import for Ubuntu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap" rel="stylesheet">
+
+<!-- This section just sets up the backround and all the other stylings. For the background you can see the color selection and animation settings pretty clearly listed. There are a couple text elements as well as the drop down menus and the clickable download links -->
+
+    <style>
+        body {
+            background: linear-gradient(270deg, #121212, #1E1E1E, #BB86FC, #9ebbf1, #BB86FC, #1E1E1E, #121212); /* Dynamic gradient background with pale blue and purple rotation */
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            color: #E0E0E0; /* Light text */
+            font-family: 'Ubuntu', Arial, sans-serif; /* Apply Ubuntu font */
+            margin: 0;
+            padding: 20px;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #main-content {
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #1E1E1E;
+            padding: 30px;
+            border-radius: 12px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* h1 just sets up the styling for the headers, so it can be more easily referenced later as h1 */
+
+        h1 {
+            color: #BB86FC; /* Purple highlight for headings */
+            font-family: 'Ubuntu', sans-serif; /* Apply Ubuntu font */
+            font-size: 3em; /* 20% larger than 2.5em */
+            font-weight: bold;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h2 {
+            color: #BB86FC; /* Purple highlight for headings */
+            font-family: 'Ubuntu', sans-serif; /* Apply Ubuntu font */
+            font-weight: bold;
+            border-bottom: 2px solid #BB86FC;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        details {
+            background-color: #2D2D2D;
+            margin-bottom: 20px;
+            padding: 10px 20px; /* Adjusted vertical padding */
+            border-radius: 8px; /* Rounded corners for sections */
+            overflow: hidden; /* Ensure content is hidden when collapsed */
+        }
+        summary {
+            cursor: pointer;
+            outline: none;
+            display: block; /* Allows summary to take full width for click area */
+            position: relative; /* For positioning the custom arrow */
+            padding-bottom: 5px; /* Adjusted space below summary */
+            margin-bottom: 5px; /* Adjusted space between summary and content */
+            list-style: none; /* Remove default marker */
+        }
+        summary::-webkit-details-marker { /* For Webkit browsers */
+            display: none;
+        }
+
+        /* So this part is for the drop-down menus, and you can see how there is a transition as well as determining the event of a click on the box, and then adjusting the state of the arrow accordingly */
+
+        summary::after {
+            content: '▼'; /* Downward triangle character */
+            position: absolute;
+            right: 10px; /* Position from right edge of summary */
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            color: #BB86FC; /* Color of the arrow */
+        }
+
+        /* this is the spinning of the arrow */
+
+        details[open] summary::after {
+            transform: translateY(-50%) rotate(180deg); /* Rotate arrow when open */
+        }
+        summary h2 {
+            display: inline-block; /* Keep h2 and its border-bottom within summary */
+            margin-top: 0; /* Adjust margin for h2 inside summary */
+            margin-bottom: 0; /* Remove bottom margin to prevent double spacing */
+            padding-bottom: 0; /* Remove padding from h2 inside summary to be handled by summary */
+            border-bottom: none; /* Remove border from h2 as it's part of the summary's visual style */
+        }
+        details[open] summary h2 {
+            border-bottom: 2px solid #BB86FC; /* Re-apply border when open */
+            padding-bottom: 10px; /* Re-apply padding when open */
+        }
+        /* New styles for collapsible content */
+        .collapsible-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            padding-top: 10px; /* Add padding here so it's not part of the 'initial space' when closed */
+        }
+        details[open] .collapsible-content {
+            max-height: 9999px; /* Large enough to accommodate any content */
+            opacity: 1;
+            transition: max-height 0.5s ease-in, opacity 0.5s ease-in;
+        }
+        
+        /* Here is the syling for the download links, complete with a similar animation to the background, but more slight and with the gradient's direction reversed */
+
+        .download-link {
+            display: block;
+            margin-top: 20px; /* Added space above download links */
+            margin-bottom: 10px;
+            padding: 15px 25px; /* Increased padding */
+            font-size: 1.5em; /* Enlarged by 75% (from 1em to 1.75em) */
+            background: linear-gradient(270deg, #BB86FC, #9ebbf1, #BB86FC); /* Gradient for download buttons */
+            background-size: 200% 200%;
+            animation: download-gradient-animation 10s ease infinite;
+            color: #121212; /* Dark text for contrast */
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            width: fit-content; /* Make button width fit content */
+            margin-left: auto; /* Center the buttons */
+            margin-right: auto; /* Center the buttons */
+        }
+        .download-link:hover {
+            background-color: #9A5BDE; /* Darker purple on hover */
+        }
+
+        @keyframes download-gradient-animation {
+            0% { background-position: 100% 50%; }
+            50% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Now we arrive at all the actual text on the page, which will make great use of all the syles that we set up earlier. I wrote all the text for this part as well as the syling for the dropdown boxes -->
+
+    <div id="main-content">
+        <h1>Advanced Autodeafen</h1>
+        <p style="margin-bottom: 25px;">An auto deafen tool for Geometry Dash written by revi</p>
+
+        <details>
+            <summary><h2>Description</h2></summary>
+            <div class="collapsible-content">
+                <p>Advanced Autodeafen is a modding tool for Geometry dash which can mute your mic and audio from a discord call upon reaching a certain percent in a level. This version is also capable of storing parameters for specific levels, meaning you do not have to change you deafen percentage for every level you play. So far these parameters must be hard coded, but a future update will allow for autonomously adding them. This mod functions both on Windows and Linux, and for installation tips please read the installation drop-down thoroughly or reach out to me personally. Hope you enjoy!</p>
+            </div>
+        </details>
+
+        <!-- I just thought it was cool how you can use <li> for listing elements and <p> just for a basic print, and even redid some of these sections (especially the installation bit) in a way that used these in a cool way. -->
+
+        <details>
+            <summary><h2>Features</h2></summary>
+            <div class="collapsible-content">
+                <ul>
+                    <li>Univeral and paramatrized modes</li>
+                    <li>Discord bot integration (wayland work around)</li>
+                    <li>Customizable (though somewhat clunky) parameters</li>
+                    <li>Works from start positions and undeafens upon completion</li>
+                    <li>Customizale deafen keybinds</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary><h2>Installation</h2></summary>
+            <div class="collapsible-content">
+                <p>Follow these steps to install the Advanced Autodeafen Mod:</p>
+                <ol>
+                    <li>Windows:</li>
+                    <p>    Once you have downloaded all files from the windows section of the Github repository, simply add the Advanced_Autodeafen.bat file to your steam launch arguements. If this does not seem to be working, open the Advanced_Autodeafen.bat file and make sure that the file path matches where you have extracted the Advanced Autodeafen folder to. The windows version should not need administrator permissions, but in the off chance that it does, try running Advanced_Autodeafen_w.py as an administrator.</p>
+                    <li>Linux:</li>
+                    <p>    This mod actually does function on Linux (unlike Megahack's version) but will still likely be very finicky. Similarly to the windows installation, once you have downloaded the proper files, add the Advanced_Autodeafen.sh file to your steam launch arguments. This is fairly likely not to work, as the Linux Library work around for reading and writng memory requires root privelages. I reccomend editing the sudoers file and adding a password exception for running the Advanced_Autodeafen_lx.py file. This just allows your system to run the file without needing a passowrd input. If the mod still is not working, verify in the bash file that the file paths actually do lead to where you installed the files. Try running only the python file manually, once you already have Geometry Dash open. If you still can't get it to work, please reach out to me. Lastly if you are playing on an external keyoboard such as a sayo (I'll just call it a sayo here), and are on a wayland based desktop environment, you probably experience lag when switching from inputs on your normal keyboard and your sayo. Unfortunately the only work around I was able to find was to write a discord bot that can server deafen you in a particular server. If this does apply to you then refer to the discord_bot_setup.txt file in the Github directory. 
+                    <li>If I missed anything or things still are not working please feel free to reach out to me on discord at ollierevilorevi and send me the debug.txt file</li>
+                </ol>
+            </div>
+        </details>
+
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Thank you to qb-0 for the creation of pymemlinux, Absollute for the inspiration, and Kian Brose for his informative guide</p>
+        </section>
+
+        <!-- Okay so these #'s are meant to be filled in with the actual links to the website but I am actuall still working on finishing some of the files and will update this with time so they will throw you an error but that is just because I didn't assign them anything, they do in fact work I promise haha -->
+
+        <section id="download-links">
+            <h2>Download Links</h2>
+            <a href="#" class="download-link">Download for Windows</a>
+            <a href="#" class="download-link">Download for Linux</a>
+        </section>
+    </div>
+</body>
+</html>
